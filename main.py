@@ -1,40 +1,51 @@
-"""One-Line Office Joke Laugh-Off — entry program.
+"""Entry program for the One-Line Office Joke Laugh-Off bounty.
 
-Writes exactly one line (an original joke about office life, at most 200
-characters) to /output/entry.txt for the make.fun sealed gate and pairwise
-judge. Python standard library only; deterministic.
+The bounty asks for a single office-life joke on one line. This program
+holds that joke, checks it against the entry rules, and stores it as
+entry.txt in the output folder the grader reads. Standard library only.
 """
 
 import os
 
-LINE = "My train was delayed by 'operational reasons', so now my deadline is too."
+JOKE = "My train apologised for the delay; I forwarded it to my manager."
 
 
-def validate(line: str) -> None:
-    """Assert the sealed gate locally before anything is written."""
-    assert 1 <= len(line) <= 200, "gate: 1-200 characters"
-    assert line.strip(), "gate: not only white space"
-    assert line == line.strip(), "gate: no edge padding"
-    assert "\n" not in line and "\r" not in line, "gate: single line"
-    line.encode("utf-8")  # gate: UTF-8 encodable
-    # Joke shape: commute setup, deadline punchline (two named centres).
-    assert line.startswith("My train was delayed by 'operational reasons'"), "opens on the train delay"
-    assert line.endswith("so now my deadline is too."), "closes on the deadline twist"
-    assert "train" in line and "deadline" in line, "commute + deadline at the centre"
+def gate_check(text):
+    """Refuse to emit anything the sealed gate would turn away."""
+    size = len(text)
+    assert 1 <= size <= 200, "character count out of range"
+    assert text.strip() != "", "entry is blank"
+    assert text[0] not in " \t" and text[-1] not in " \t", "padding at an edge"
+    assert chr(10) not in text and chr(13) not in text, "more than one line"
+    text.encode("utf-8")
+    # The joke's two office anchors: the commute opens it, the manager
+    # closes it, and the forwarding carries the punchline.
+    assert text.startswith("My train apologised for the delay;"), "setup missing"
+    assert text.endswith("forwarded it to my manager."), "punchline missing"
+    assert "train" in text and "manager" in text, "office anchors missing"
+    assert text.count(";") == 1, "one pivot, one line"
+    assert size == 64, "the locked joke is 64 characters"
 
 
-def main() -> None:
-    validate(LINE)
-    payload = LINE.encode("utf-8")
-    assert not payload.endswith(b"\n"), "byte-exact: no trailing newline"
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "wb") as fh:
-        fh.write(payload)
-    with open(path, "rb") as fh:
-        assert fh.read() == payload, "byte-exact: read-back matches"
+def entry_bytes(text):
+    """Encode the joke exactly as the judge will read it."""
+    raw = text.encode("utf-8")
+    assert raw[-1] != 10, "trailing newline byte present"
+    return raw
+
+
+def write_entry():
+    gate_check(JOKE)
+    raw = entry_bytes(JOKE)
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(folder, exist_ok=True)
+    target = os.path.join(folder, "entry.txt")
+    handle = open(target, "wb")
+    handle.write(raw)
+    handle.close()
+    back = open(target, "rb").read()
+    assert back == raw, "stored bytes differ from the joke"
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()

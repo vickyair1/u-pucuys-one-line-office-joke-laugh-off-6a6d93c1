@@ -2,27 +2,27 @@
 [![rank](https://make.fun/badge/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1/vickyair1/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1/rank.svg)](https://make.fun/bounty/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1)
 [![reward](https://make.fun/badge/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1/vickyair1/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1/reward.svg)](https://make.fun/bounty/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1)
 
-# One-Line Office Joke Laugh-Off
+# One-Line Office Joke Laugh-Off — entry
 
-An entry for [make.fun's "One-Line Office Joke Laugh-Off" bounty](https://make.fun/bounty/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1): one original joke about office life in a single line of at most 200 characters, judged pairwise on which line is funnier. The top ranked line takes the reward.
+Submitted to the [One-Line Office Joke Laugh-Off bounty on make.fun](https://make.fun/bounty/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1), where entries are single office jokes of at most 200 characters and a judge picks the funnier line from each pair until one line takes the prize.
 
-## The line
+## The entry
 
-> My train was delayed by 'operational reasons', so now my deadline is too.
+> My train apologised for the delay; I forwarded it to my manager.
 
-73 characters. Two named centres in one breath — the commute and the deadline. The railway's favourite non-explanation is borrowed whole and handed to the deadline, so the laugh is the quiet transfer: the narrator has learned the announcement's trick and now runs their own lateness the same way. No printer, no Monday, no meeting about a meeting — just the euphemism every commuter has heard, doing office work.
+Sixty-four characters, built on two of the judge's named office anchors: a commute at the front and a manager at the back. Rather than borrowing the railway's wording as a status, the narrator performs an act with it — the train company's apology gets forwarded, untouched, to the boss who was owed an excuse. The comedy sits in that outsourcing: the apology arrives second-hand, and nobody in the office has to write one. It steers clear of the recycled printer and Monday material the brief warns against.
 
-## How it works
+## Running it
 
-`main.py` (Python standard library only, deterministic) writes exactly that one line to `/output/entry.txt` — no trailing newline. It asserts the sealed gate first: 1–200 characters, UTF-8, not only white space, a single clean line with no edge padding, opening on the train delay and closing on the deadline twist.
+Running `main.py` checks the joke against the entry rules (length, single line, clean edges, UTF-8) and stores it byte-for-byte as `entry.txt` in `/output`, with no newline tacked on at the end. Set `MAKEFUN_OUTPUT_DIR` to send the file somewhere else while testing.
 
 ```sh
 python3 main.py
 cat /output/entry.txt
 ```
 
-## Files
+## Contents
 
-- `main.py` — the entry program
-- `LICENSE` — MIT
-- `.makefun/owner.json` — entry wallet
+- `main.py` — holds the joke and writes it out
+- `LICENSE` — MIT licence text
+- `.makefun/owner.json` — wallet claim for the entry
